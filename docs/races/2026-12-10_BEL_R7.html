@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belmont Park Race 7, Thu Dec 10 2026</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f4e3d">
+<meta name="apple-mobile-web-app-title" content="Winners">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+(function () {
+  const build = "20261210100631";
+  function check() {
+    fetch("../version.txt?t=" + Date.now(), {cache: "no-store"})
+      .then(r => r.ok ? r.text() : build)
+      .then(v => {
+        v = v.trim();
+        const u = new URL(location.href);
+        // Skip if we already asked for this build and still got an old copy.
+        if (v && v !== build && u.searchParams.get("v") !== v) { u.searchParams.set("v", v); location.replace(u); }
+      })
+      .catch(() => {});
+  }
+  check();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  addEventListener("pageshow", e => { if (e.persisted) check(); });
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --pos: #006300; --neg: #c0302f;
+  --series-a: #2a78d6; --series-b: #eb6834; --series-s: #1baf7a; --series-r: #8a5cd0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --pos: #0ca30c; --neg: #e66767;
+    --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --pos: #0ca30c; --neg: #e66767;
+  --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+h1 { font-size: 22px; margin: 4px 0 2px; }
+h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+h3 { font-size: 15px; margin: 28px 0 10px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: var(--muted); font-weight: normal; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+a { color: var(--series-a); }
+.card, .race { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 12px; }
+.hero .card { margin: 0; }
+.hero-label { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.hero-value { font-size: 30px; font-weight: 700; margin-top: 2px; }
+.added { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.swatch.a { background: var(--series-a); } .swatch.b { background: var(--series-b); } .swatch.s { background: var(--series-s); } .swatch.r { background: var(--series-r); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tile { background: var(--page); border-radius: 8px; padding: 8px; text-align: center; }
+.tile-label { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+.tile-value { font-size: 18px; font-weight: 700; }
+.tile-sub { font-size: 11px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 12px 0 0; font-size: 14px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.chart-wrap { position: relative; }
+svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.tip b { display: block; margin-bottom: 2px; }
+.tip div { display: flex; align-items: center; gap: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.race-head { display: flex; justify-content: space-between; gap: 8px; }
+.race-sub { font-size: 13px; margin-bottom: 8px; }
+.pick { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; margin-top: 6px; }
+.pick-name { font-weight: 600; }
+.pick-fin { color: var(--ink-2); font-size: 14px; }
+.pick-net { min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pick-label { font-size: 11px; color: var(--muted); margin-left: 18px; }
+.race-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--grid); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .hero-value { font-size: 24px; }
+}
+
+.back { display: inline-block; margin: 4px 0 10px; font-size: 14px; text-decoration: none; }
+.prose h2 { display: block; font-size: 17px; margin: 22px 0 8px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3, .prose h4 { font-size: 15px; margin: 18px 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.prose p, .prose li { margin: 0 0 10px; }
+.prose ul, .prose ol { padding-left: 20px; margin: 0 0 10px; }
+.prose a { overflow-wrap: anywhere; }
+.prose code { font-size: 13px; background: var(--page); padding: 1px 4px; border-radius: 4px; }
+.table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.prose table { font-size: 13px; }
+.prose td, .prose th { text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← All races</a>
+  <h1>Belmont Park Race 7, Thu Dec 10 2026</h1>
+  <div class="muted" style="margin-bottom:12px">Updated Dec 10, 2026 10:06 AM</div>
+  <article class="race"><div class="race-head"><strong>Belmont Park R7</strong><span class="muted">Thu Dec 10</span></div><div class="race-sub muted">Synthetic 1 1/16m (3YO+ F&amp;M Clm 30k)</div><div class="pick"><span class="swatch a"></span><span class="pick-name">Thiene <span class="muted">(9-2)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">Top pick</div><div class="pick"><span class="swatch s"></span><span class="pick-name">Griselda <span class="muted">(7-2)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">2nd pick</div><div class="race-foot muted">Awaiting result</div></article>
+  
+  <h3>Pre-race handicap</h3>
+  <article class="card prose"><p>PP URL: <a href="https://www.drf.com/pp-details/12-10-2026/BEL/7/D/USA">https://www.drf.com/pp-details/12-10-2026/BEL/7/D/USA</a></p>
+<p>Belmont Park Race 7, a $45,000 claimer ($30,000 to $35,000, Clm 30000B) for fillies and mares 3 and up, 1 1/16 miles on the synthetic (all-weather) track, Beyer par 67. Post 3:40 PM ET. Twelve runners. Odds below are the morning line.</p>
+<p><strong>Scratches and probable scratches:</strong> None listed, and nobody is cross-entered. Nearly the whole field are turf horses trying the new synthetic surface, so most are projecting to it.</p>
+<h2>Average earnings per start</h2>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>ML</th><th>This year</th><th>Per start</th><th>Last year</th><th>Per start</th></tr></thead><tbody><tr><td>Thiene</td><td>9-2</td><td>3, $34,650</td><td>$11,550</td><td>5, $35,310</td><td>$7,062</td></tr><tr><td>Rose Lisa</td><td>30-1</td><td>10, $48,365</td><td>$4,837</td><td>4, $8,783</td><td>$2,196</td></tr><tr><td>Admiral Sol</td><td>15-1</td><td>10, $42,085</td><td>$4,209</td><td>1, $26,400</td><td>$26,400</td></tr><tr><td>Griselda</td><td>7-2</td><td>3, $19,950</td><td>$6,650</td><td>3, $73,000</td><td>$24,333</td></tr><tr><td>Greyjoy</td><td>4-1</td><td>7, $109,130</td><td>$15,590</td><td>4, $63,800</td><td>$15,950</td></tr><tr><td>Starlight Dancer</td><td>6-1</td><td>5, $47,315</td><td>$9,463</td><td>5, $52,480</td><td>$10,496</td></tr><tr><td>Salt Princess</td><td>6-1</td><td>4, $11,400</td><td>$2,850</td><td>6, $111,000</td><td>$18,500</td></tr><tr><td>Hauntress</td><td>20-1</td><td>11, $19,443</td><td>$1,768</td><td>6, $3,630</td><td>$605</td></tr><tr><td>Hidden Presence</td><td>10-1</td><td>6, $4,052</td><td>$675</td><td>10, $83,773</td><td>$8,377</td></tr><tr><td>Minari</td><td>10-1</td><td>5, $16,850</td><td>$3,370</td><td>4, $21,410</td><td>$5,353</td></tr><tr><td>Calling an Audible</td><td>30-1</td><td>10, $45,395</td><td>$4,540</td><td>11, $69,918</td><td>$6,356</td></tr><tr><td>Hot Gossip</td><td>20-1</td><td>12, $116,637</td><td>$9,720</td><td>3, $18,375</td><td>$6,125</td></tr></tbody></table></div>
+<p>Greyjoy&#x27;s number is built on one New York-bred stakes win. Griselda&#x27;s 2025 figure comes from a graded-stakes campaign and an OC 100k win. Per-start is a tiebreaker only.</p>
+<h2>The contenders</h2>
+<p>The key race is the Sep 5 Saratoga OC 45k at 1 1/16 on turf: Ori won, Griselda 2nd with a 79, Salt Princess 4th (71), Hidden Presence 8th (54) and Hauntress 9th. This is a big class drop for those three.</p>
+<p><strong>Thiene (9-2).</strong> The class of the field on paper and the speed. Back-to-back 77s in New York N1X allowances in the spring (2nd both times, outkicked once after a bump at the start), both well above the par of 67, and a 75 and 69 in Saratoga N1X company last year. She came off a six-month layoff Nov 1 in a $105,000 N1X turf mile at 31-1, chased 3 wide and tired (49). I am throwing that line out as a first start back against far tougher. Today she drops from allowance company into a $30,000 claimer, second start off the layoff, on a surface her record says she handles (Synth 7-2-1-1, from her European all-weather races). TimeformUS Early 110 is the top early number by a wide margin, so she should get a clear or easy lead. Linda Rice wins 22% (22% second off a layoff, 28% on synthetic), Lezcano 14%, and the pair are 22% together (11% at this Belmont meet). About 23% to win; fair odds 3.3-1, and 9-2 gives 1.27.</p>
+<p><strong>Griselda (7-2).</strong> Best figures in the race: 79 (2nd in that Saratoga OC 45k), 79 (4th in a G3 last year), 78 (G2), and a 77 OC 100k win. Last out Oct 7 she was claimed for $45,000 by Dutrow, bid 4 wide and weakened to a 66. Then she was scratched Nov 5 by the regulatory vet as injured, which is the real worry, and this is her first try on synthetic off a two-month break. Dutrow wins 20% (22% first off the claim, 27% on synthetic), Fresu 16%, together 16%. Dropping from OC 45k to a $30,000 tag after the vet scratch is a mixed signal (the barn may be moving her along). About 20% to win; fair 4-1, and 7-2 gives 0.90.</p>
+<p><strong>Starlight Dancer (6-1).</strong> Steady 70 to 73 filly on turf (73 winning a Clm 55k N2L in June, 73 3rd in a statebred N1X in September), with a 57 last out Oct 18 (brushed, no rally). Drops from N1X allowances into this claimer. Deep closer (Late 90) and no synthetic starts. Carmouche 16%, Nevin 18%, together 13% (20% at the meet on 5). About 13%; fair 6.7-1, and 6-1 gives 0.91.</p>
+<p><strong>Greyjoy (4-1).</strong> A 78 winning a $150,000 NY-bred stakes at Saratoga in August, then 66 and a 69 last out Nov 19 (broke through the gate, pressed, weakened). She has speed (Early 94) to sit just behind Thiene. Terranova wins 6% and is 0-for-12 on synthetic, D. Davis 11%, and the pair are 7% together, which keeps her out of the top spot. About 12%; fair 7.3-1, and 4-1 gives 0.60.</p>
+<p><strong>Salt Princess (6-1).</strong> 71 and 70 in OC 45k turf routes this summer, off since Sep 5 with a vet scratch Oct 7. Donk wins 8% overall and 2% off a 61-to-180-day layoff. About 8%; 6-1 gives 0.56.</p>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>Odds</th><th>Win %</th><th>Fair odds</th><th>Value ratio</th><th>Call</th></tr></thead><tbody><tr><td>Thiene</td><td>9-2</td><td>23%</td><td>3.3-1</td><td>1.27</td><td>Overlay</td></tr><tr><td>Griselda</td><td>7-2</td><td>20%</td><td>4-1</td><td>0.90</td><td>Underlay</td></tr><tr><td>Starlight Dancer</td><td>6-1</td><td>13%</td><td>6.7-1</td><td>0.91</td><td>Underlay</td></tr><tr><td>Greyjoy</td><td>4-1</td><td>12%</td><td>7.3-1</td><td>0.60</td><td>Underlay</td></tr><tr><td>Salt Princess</td><td>6-1</td><td>8%</td><td>11.5-1</td><td>0.56</td><td>Underlay</td></tr></tbody></table></div>
+<h2>The rest</h2>
+<p>Minari (10-1) runs 62 to 71 and was 2nd on synthetic at Presque Isle, with Marin 19%, but she is moving up from $16,000. Admiral Sol (15-1) and Hot Gossip (20-1) are dirt fillies in the 50s and 60s, and Rose Lisa, Hauntress and Calling an Audible have not run near par. <strong>Flyer:</strong> Hidden Presence (10-1) is the only proven synthetic horse in the field (Synth 6-1-0-3, best 68 at the distance), and Noda/Elliott are 43% together at Belmont (3-for-7, $6.61). Her last two (61, 54) were in tougher turf company.</p>
+<h2>Bottom line</h2>
+<p>Thiene is the play at 9-2 or better: class dropper, top figures at par, the lone speed, and a 22% barn. The risk is the 49 last out; if that was a real decline rather than rust and class, she will not hold the lead. Griselda is the second choice (close call on value with Starlight Dancer, 0.90 vs 0.91, given to Griselda on win chance) and needs about 11-2 to be a bet; her Nov 5 vet scratch is the red flag. Neither Griselda nor anyone else besides Thiene is an overlay on the morning line. Hidden Presence is the flyer at 10-1.</p></article>
+  <a class="back" href="../">← All races</a>
+</main>
+</body>
+</html>
