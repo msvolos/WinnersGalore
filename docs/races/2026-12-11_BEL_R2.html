@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belmont Park Race 2, Fri Dec 11 2026</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f4e3d">
+<meta name="apple-mobile-web-app-title" content="Winners">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+(function () {
+  const build = "20261211090629";
+  function check() {
+    fetch("../version.txt?t=" + Date.now(), {cache: "no-store"})
+      .then(r => r.ok ? r.text() : build)
+      .then(v => {
+        v = v.trim();
+        const u = new URL(location.href);
+        // Skip if we already asked for this build and still got an old copy.
+        if (v && v !== build && u.searchParams.get("v") !== v) { u.searchParams.set("v", v); location.replace(u); }
+      })
+      .catch(() => {});
+  }
+  check();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  addEventListener("pageshow", e => { if (e.persisted) check(); });
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --pos: #006300; --neg: #c0302f;
+  --series-a: #2a78d6; --series-b: #eb6834; --series-s: #1baf7a; --series-r: #8a5cd0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --pos: #0ca30c; --neg: #e66767;
+    --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --pos: #0ca30c; --neg: #e66767;
+  --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+h1 { font-size: 22px; margin: 4px 0 2px; }
+h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+h3 { font-size: 15px; margin: 28px 0 10px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: var(--muted); font-weight: normal; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+a { color: var(--series-a); }
+.card, .race { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 12px; }
+.hero .card { margin: 0; }
+.hero-label { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.hero-value { font-size: 30px; font-weight: 700; margin-top: 2px; }
+.added { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.swatch.a { background: var(--series-a); } .swatch.b { background: var(--series-b); } .swatch.s { background: var(--series-s); } .swatch.r { background: var(--series-r); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tile { background: var(--page); border-radius: 8px; padding: 8px; text-align: center; }
+.tile-label { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+.tile-value { font-size: 18px; font-weight: 700; }
+.tile-sub { font-size: 11px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 12px 0 0; font-size: 14px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.chart-wrap { position: relative; }
+svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.tip b { display: block; margin-bottom: 2px; }
+.tip div { display: flex; align-items: center; gap: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.race-head { display: flex; justify-content: space-between; gap: 8px; }
+.race-sub { font-size: 13px; margin-bottom: 8px; }
+.pick { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; margin-top: 6px; }
+.pick-name { font-weight: 600; }
+.pick-fin { color: var(--ink-2); font-size: 14px; }
+.pick-net { min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pick-label { font-size: 11px; color: var(--muted); margin-left: 18px; }
+.race-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--grid); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .hero-value { font-size: 24px; }
+}
+
+.back { display: inline-block; margin: 4px 0 10px; font-size: 14px; text-decoration: none; }
+.prose h2 { display: block; font-size: 17px; margin: 22px 0 8px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3, .prose h4 { font-size: 15px; margin: 18px 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.prose p, .prose li { margin: 0 0 10px; }
+.prose ul, .prose ol { padding-left: 20px; margin: 0 0 10px; }
+.prose a { overflow-wrap: anywhere; }
+.prose code { font-size: 13px; background: var(--page); padding: 1px 4px; border-radius: 4px; }
+.table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.prose table { font-size: 13px; }
+.prose td, .prose th { text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← All races</a>
+  <h1>Belmont Park Race 2, Fri Dec 11 2026</h1>
+  <div class="muted" style="margin-bottom:12px">Updated Dec 11, 2026 9:06 AM</div>
+  <article class="race"><div class="race-head"><strong>Belmont Park R2</strong><span class="muted">Fri Dec 11</span></div><div class="race-sub muted">Synthetic 1 5/8m (3YO+ F&amp;M OC 55k/N1X)</div><div class="pick"><span class="swatch a"></span><span class="pick-name">Abigail <span class="muted">(4-1)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">Top pick</div><div class="pick"><span class="swatch s"></span><span class="pick-name">Purloin <span class="muted">(6-1)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">2nd pick</div><div class="race-foot muted">Awaiting result</div></article>
+  
+  <h3>Pre-race handicap</h3>
+  <article class="card prose"><p>PP URL: <a href="https://www.drf.com/pp-details/12-11-2026/BEL/2/D/USA">https://www.drf.com/pp-details/12-11-2026/BEL/2/D/USA</a></p>
+<p>Synthetic, 1 5/8 miles (as DRF lists it), 3YO+ fillies and mares, OC 55k/N1X, purse $87K, Beyer par 81. Eight runners, post 1:09 PM ET. Odds are the morning line (unattended morning run, no live tote).</p>
+<p><strong>Probable scratches:</strong> none. Nobody is cross-entered or shows a line too recent to come back.</p>
+<h2>Average earnings per start</h2>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>ML</th><th>2026</th><th>2025</th></tr></thead><tbody><tr><td>Lendalfoot</td><td>7-2</td><td>$20,341 (7)</td><td>$5,100 (3)</td></tr><tr><td>Magic Beam</td><td>10-1</td><td>$9,987 (9)</td><td>none</td></tr><tr><td>Purloin</td><td>6-1</td><td>$15,093 (4)</td><td>$15,723 (7)</td></tr><tr><td>Baby Sassicaia</td><td>12-1</td><td>$8,229 (15)</td><td>$4,882 (8)</td></tr><tr><td>Sparkling Mama</td><td>15-1</td><td>$12,269 (7)</td><td>$6,575 (4)</td></tr><tr><td>Kiamba</td><td>8-5</td><td>$12,803 (6)</td><td>$14,700 (7)</td></tr><tr><td>Beira</td><td>8-1</td><td>$17,321 (5)</td><td>$10,859 (9)</td></tr><tr><td>Abigail</td><td>4-1</td><td>$9,111 (7)</td><td>$9,333 (2)</td></tr></tbody></table></div>
+<p>Lendalfoot&#x27;s number is the best, built on three turf wins this year. It breaks ties only.</p>
+<h2>The contenders</h2>
+<p><strong>Kiamba (8-5)</strong>, the horse to beat. She is the one true stayer in a race this long: 2nd in a 2-mile hurdle-flat stakes at Far Hills in October (&quot;closed strong&quot;), 2nd in a 1 1/2-mile Kentucky Downs N1X, and Group 3 placings in France with Timeform ratings of 93 to 97. Her best Beyer is an 89 at Saratoga (5th, no headway). Franco 22%, Clement 17%, together 25% at Belmont. The knocks are a 1-for-14 record with five seconds and the last line, tired in a yielding G3 on Nov 28. Her one synthetic try was a 2nd. About 32% to win, but 8-5 is under the 2-1 floor and an underlay anyway (0.83). No bet.</p>
+<p><strong>Abigail (4-1)</strong>, the value. She ran a 76 Beyer finishing 2nd in this exact class on this synthetic track Nov 12 at 1 3/16, pressing the pace and getting outfinished. Her turf figures are better (93 and 88 in Saratoga and Belmont OC 100k N1X races, 85 at Monmouth), so the synthetic 76 is a floor. She is a lightly raced 3-year-old with a stalking style (TimeformUS Early 85, Late 92), with Marin 19% (20% at the meet), Clement 17%, J/T 26% overall and 19% at Belmont, and Clement 19% second off a layoff. Risk: the trip. She has never gone farther than 1 3/16, and 1 5/8 is a big jump for any 3-year-old. About 22% to win; fair 3.5-1, so 4-1 is a value ratio of 1.10. Fair.</p>
+<p><strong>Lendalfoot (7-2)</strong> has the best recent form on paper: she won this class (OC 55k, the starter-allowance option) on the Belmont turf Nov 19 with an 86, and has 90, 85 and 82 Beyers this year, all at or above par. But she is 9 of 10 on turf, has never run on synthetic or past 1 1/16, Brion is 7% with synthetic starters, and Fresu is 0-for-5 at the meet. Two big questions at a short price. About 15%; underlay at 0.68.</p>
+<p><strong>Purloin (6-1)</strong> brings the hot angle: Linda Rice wins 29% with synthetic starters ($1.89 ROI) and 22% overall, Lezcano 14%, J/T 22%. Her figures are dirt figures (81 in an OC 80k N2X Oct 25, 89 two years ago, a 68 winning an OC 50k N1X in January), right at par. Her lone synthetic try was a 58. Steady earner at about $15,000 a start both years. About 12%; underlay at 0.84 on the morning line.</p>
+<p><strong>Beira (8-1)</strong> won a starter N1X with a 78 in July and is 8-1-2-1 on synthetic, with Dutrow 20% (25% on synthetic). The last line (72, trailed) is a step back and she has never been near this distance. About 7%; underlay at 0.63.</p>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>Odds</th><th>Win %</th><th>Fair odds</th><th>Value ratio</th><th>Call</th></tr></thead><tbody><tr><td>Kiamba</td><td>8-5</td><td>32%</td><td>2.1-1</td><td>0.83</td><td>Under 2-1</td></tr><tr><td>Abigail</td><td>4-1</td><td>22%</td><td>3.5-1</td><td>1.10</td><td>Fair</td></tr><tr><td>Lendalfoot</td><td>7-2</td><td>15%</td><td>5.7-1</td><td>0.68</td><td>Underlay</td></tr><tr><td>Purloin</td><td>6-1</td><td>12%</td><td>7.3-1</td><td>0.84</td><td>Underlay</td></tr><tr><td>Beira</td><td>8-1</td><td>7%</td><td>13.3-1</td><td>0.63</td><td>Underlay</td></tr></tbody></table></div>
+<h2>The rest</h2>
+<p>Magic Beam (10-1) tops out in the 70s and Cheminaud is 11%. Baby Sassicaia (12-1) has a 4% trainer and a 7% rider, which keeps her out. Sparkling Mama (15-1) is the flyer: she has the most early speed (Early 88), Zayas and Schettino are 2-for-5 together at Belmont, and she could steal it on a soft pace if nobody goes with her. The trip is the problem.</p>
+<h2>Pace</h2>
+<p>Sparkling Mama, Abigail and Purloin show the most early speed; Kiamba and Lendalfoot will be closing. At 1 5/8 the fractions should be slow, which helps the horses near the front, Abigail included.</p>
+<h2>Bottom line</h2>
+<p>Neither pick is an overlay at the morning line. Top pick Abigail (4-1, value 1.10, fair) becomes a bet at 5-1 or better. Second choice Purloin (6-1, value 0.84) needs 10-1. Kiamba (8-5) is the horse to beat but is under the floor. Flyer: Sparkling Mama (15-1). The risk on Abigail is stamina: the distance is new and long.</p></article>
+  <a class="back" href="../">← All races</a>
+</main>
+</body>
+</html>
