@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woodbine Race 12, Sun Dec 13 2026</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f4e3d">
+<meta name="apple-mobile-web-app-title" content="Winners">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+(function () {
+  const build = "20261213090745";
+  function check() {
+    fetch("../version.txt?t=" + Date.now(), {cache: "no-store"})
+      .then(r => r.ok ? r.text() : build)
+      .then(v => {
+        v = v.trim();
+        const u = new URL(location.href);
+        // Skip if we already asked for this build and still got an old copy.
+        if (v && v !== build && u.searchParams.get("v") !== v) { u.searchParams.set("v", v); location.replace(u); }
+      })
+      .catch(() => {});
+  }
+  check();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  addEventListener("pageshow", e => { if (e.persisted) check(); });
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --pos: #006300; --neg: #c0302f;
+  --series-a: #2a78d6; --series-b: #eb6834; --series-s: #1baf7a; --series-r: #8a5cd0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --pos: #0ca30c; --neg: #e66767;
+    --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --pos: #0ca30c; --neg: #e66767;
+  --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+h1 { font-size: 22px; margin: 4px 0 2px; }
+h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+h3 { font-size: 15px; margin: 28px 0 10px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: var(--muted); font-weight: normal; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+a { color: var(--series-a); }
+.card, .race { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 12px; }
+.hero .card { margin: 0; }
+.hero-label { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.hero-value { font-size: 30px; font-weight: 700; margin-top: 2px; }
+.added { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.swatch.a { background: var(--series-a); } .swatch.b { background: var(--series-b); } .swatch.s { background: var(--series-s); } .swatch.r { background: var(--series-r); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tile { background: var(--page); border-radius: 8px; padding: 8px; text-align: center; }
+.tile-label { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+.tile-value { font-size: 18px; font-weight: 700; }
+.tile-sub { font-size: 11px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 12px 0 0; font-size: 14px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.chart-wrap { position: relative; }
+svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.tip b { display: block; margin-bottom: 2px; }
+.tip div { display: flex; align-items: center; gap: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.race-head { display: flex; justify-content: space-between; gap: 8px; }
+.race-sub { font-size: 13px; margin-bottom: 8px; }
+.pick { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; margin-top: 6px; }
+.pick-name { font-weight: 600; }
+.pick-fin { color: var(--ink-2); font-size: 14px; }
+.pick-net { min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pick-label { font-size: 11px; color: var(--muted); margin-left: 18px; }
+.race-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--grid); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .hero-value { font-size: 24px; }
+}
+
+.back { display: inline-block; margin: 4px 0 10px; font-size: 14px; text-decoration: none; }
+.prose h2 { display: block; font-size: 17px; margin: 22px 0 8px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3, .prose h4 { font-size: 15px; margin: 18px 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.prose p, .prose li { margin: 0 0 10px; }
+.prose ul, .prose ol { padding-left: 20px; margin: 0 0 10px; }
+.prose a { overflow-wrap: anywhere; }
+.prose code { font-size: 13px; background: var(--page); padding: 1px 4px; border-radius: 4px; }
+.table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.prose table { font-size: 13px; }
+.prose td, .prose th { text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← All races</a>
+  <h1>Woodbine Race 12, Sun Dec 13 2026</h1>
+  <div class="muted" style="margin-bottom:12px">Updated Dec 13, 2026 9:07 AM</div>
+  <article class="race"><div class="race-head"><strong>Woodbine R12</strong><span class="muted">Sun Dec 13</span></div><div class="race-sub muted">Synthetic 7f (3YO+ OC 50k/N2X)</div><div class="pick"><span class="swatch a"></span><span class="pick-name">Countryboysurvive <span class="muted">(8-1)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">Top pick</div><div class="pick"><span class="swatch s"></span><span class="pick-name">Zephyros <span class="muted">(3-1)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">2nd pick</div><div class="race-foot muted">Awaiting result</div></article>
+  
+  <h3>Pre-race handicap</h3>
+  <article class="card prose"><p>PP URL: <a href="https://www.drf.com/pp-details/12-13-2026/WO/12/D/CAN">https://www.drf.com/pp-details/12-13-2026/WO/12/D/CAN</a></p>
+<p>Synthetic, 7 furlongs, 3-year-olds and up OC 50k/N2X, purse $128.2K. Beyer par 85. Nine runners, post 6:01 PM ET. Odds are the morning line (unattended morning run, no live tote).</p>
+<p><strong>Probable scratches:</strong> none. No horse shows a line within the last two weeks or a cross-entry, and DRF lists no scratches.</p>
+<h2>Average earnings per start</h2>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>ML</th><th>2026</th><th>2025</th></tr></thead><tbody><tr><td>Ever Dangerous</td><td>10-1</td><td>$9,804 (11)</td><td>$10,610 (10)</td></tr><tr><td>Cool Kiss</td><td>5-2</td><td>$14,010 (3)</td><td>$11,062 (7)</td></tr><tr><td>Forty N Five</td><td>20-1</td><td>$499 (5)</td><td>$10,268 (6)</td></tr><tr><td>Magna Time</td><td>7-2</td><td>$7,682 (7)</td><td>$20,997 (6)</td></tr><tr><td>Twin City</td><td>10-1</td><td>$1,421 (6)</td><td>$11,674 (7)</td></tr><tr><td>Wagner</td><td>15-1</td><td>$11,051 (11)</td><td>$5,129 (9)</td></tr><tr><td>Countryboysurvive</td><td>8-1</td><td>$14,595 (8)</td><td>$5,898 (10)</td></tr><tr><td>Dreaming of Kona</td><td>6-1</td><td>$5,624 (14)</td><td>$7,396 (9)</td></tr><tr><td>Zephyros</td><td>3-1</td><td>$9,448 (9)</td><td>unraced</td></tr></tbody></table></div>
+<p>Countryboysurvive and Cool Kiss top the 2026 screen (Cool Kiss on only three starts). Twin City and Forty N Five have earned almost nothing this year.</p>
+<h2>The contenders</h2>
+<p><strong>Zephyros (3-1).</strong> The lightly raced improver. A 3-year-old with nine starts, three on synthetic (2 wins), and his last was a 92 winning an OC 50k/N2L at 6 1/2 furlongs here by 9 1/2 lengths, &quot;much the best.&quot; That figure is already well above the 85 par. His only bad synthetic line was a 78 going 1 1/16, an easy toss as a route try, and the turf lines (72 to 90) were in better company. Hernandez is 21%, Casse 20%, and together they are 31% at Woodbine (127 starts, $2.08). Early 86 puts him on or near the lead in a race with only Ever Dangerous as real speed. The questions are the step up from N2L to a field of seasoned N2X horses and whether the 92 was a one-off; his last work (:50.4, 49 of 62) was dull. About 28% to win; fair odds 2.6-1, so 3-1 is fair (1.12), close to a bet.</p>
+<p><strong>Countryboysurvive (8-1).</strong> The overlay. Figures 90 winning an N1X at 7 furlongs on Sep 27, 95 third in this N2X class at 7 furlongs on Oct 25 (beaten 1 1/4 after waiting on the turn), then 85 second in this class going 1 1/16 on Nov 22. The 95 at today&#x27;s distance and level is the best recent synthetic sprint figure in the field, and he has run at or above par in four of his last five. Aebly is 20%, Sid Attard 23%, and they are 22% together at Woodbine on a big sample (74 starts, $2.10). Synthetic 13-5-1-2, and 5-2-0-2 at the distance. Late 101 makes him a closer; the pace looks honest without being hot, so he needs a clean run. About 16% to win; fair odds 5.3-1, and 8-1 gives 1.44.</p>
+<p><strong>Cool Kiss (5-2).</strong> The class of the field on paper (99 lifetime, a 90 winning the Durham Cup G3 last year), and his last was an 86 winning an OC 50k/N2X going 1 1/16 after fanning seven wide. But he has been off since Aug 16, makes his first start for Michael Wright off the claim, and turns back from routes to 7 furlongs as a deep closer (Late 102, Early 66). Wright is 30% and the Douglas/Wright combo is 47% (15 starts), and the works are sharp (5f 1:01.1 bullet). Wright is only 6% with 61 to 180 day layoffs (16 starts). About 17% to win; fair 4.9-1, so 5-2 is a big underlay (0.60).</p>
+<p><strong>Dreaming of Kona (6-1).</strong> Won an OC 47k/N2X at 6 furlongs Nov 22 with an 86, off 86 and 88 lines. Honest sprinter at par, but 0-for-7 at the distance (2 seconds, 2 thirds), and Campos 13%, Chircop 11%, J/T 12%. About 10%; fair 9-1, 6-1 is an underlay (0.70).</p>
+<p><strong>Magna Time (7-2).</strong> His best work is on turf (96 winning this class over 7 1/2 furlongs in June); his synthetic sprint best is an 86 when 4th at 7 furlongs in May. Off since a dull Sep 5 stakes try, Reyes only 10%, J/T 17%. About 9%; fair 10-1, 7-2 is a heavy underlay (0.41).</p>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>Odds</th><th>Win %</th><th>Fair odds</th><th>Value ratio</th><th>Call</th></tr></thead><tbody><tr><td>Zephyros</td><td>3-1</td><td>28%</td><td>2.6-1</td><td>1.12</td><td>Fair</td></tr><tr><td>Cool Kiss</td><td>5-2</td><td>17%</td><td>4.9-1</td><td>0.60</td><td>Underlay</td></tr><tr><td>Countryboysurvive</td><td>8-1</td><td>16%</td><td>5.3-1</td><td>1.44</td><td>Overlay</td></tr><tr><td>Dreaming of Kona</td><td>6-1</td><td>10%</td><td>9-1</td><td>0.70</td><td>Underlay</td></tr><tr><td>Magna Time</td><td>7-2</td><td>9%</td><td>10.1-1</td><td>0.41</td><td>Underlay</td></tr></tbody></table></div>
+<h2>Rest of the field</h2>
+<p>Wagner (15-1) is the flyer: a dead-honest sprinter who has run 84 to 89 in his last six, at par, up from an N1X win; Pion is only 7% on synthetic, which keeps him out of the contenders. Twin City (10-1) has the class (91 and 87 in tougher this fall) but is 0-for-6 this year and was rank last out. Ever Dangerous (10-1) is a 9-year-old router cutting back to 7 furlongs for a barn 0-for-4 route-to-sprint. Forty N Five (20-1) has a 4% rider and no recent form.</p>
+<h2>Bottom line</h2>
+<p>Top pick <strong>Countryboysurvive (#7, 8-1)</strong>, an overlay at the morning line; bet him at 7-1 or better. Second choice <strong>Zephyros (#9, 3-1)</strong>, fair at 3-1; he becomes a bet at 7-2 or better. Flyer Wagner (15-1). Cool Kiss is the one to beat on class but is an underlay at 5-2 off the layoff and the turnback. The risk with Countryboysurvive is the closing style: if Zephyros gets a soft lead, a horse coming from the back has a lot to make up at 7 furlongs.</p></article>
+  <a class="back" href="../">← All races</a>
+</main>
+</body>
+</html>
