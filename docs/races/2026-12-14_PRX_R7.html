@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parx Racing Race 7, Mon Dec 14, 2026</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f4e3d">
+<meta name="apple-mobile-web-app-title" content="Winners">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+(function () {
+  const build = "20261214091326";
+  function check() {
+    fetch("../version.txt?t=" + Date.now(), {cache: "no-store"})
+      .then(r => r.ok ? r.text() : build)
+      .then(v => {
+        v = v.trim();
+        const u = new URL(location.href);
+        // Skip if we already asked for this build and still got an old copy.
+        if (v && v !== build && u.searchParams.get("v") !== v) { u.searchParams.set("v", v); location.replace(u); }
+      })
+      .catch(() => {});
+  }
+  check();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  addEventListener("pageshow", e => { if (e.persisted) check(); });
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --pos: #006300; --neg: #c0302f;
+  --series-a: #2a78d6; --series-b: #eb6834; --series-s: #1baf7a; --series-r: #8a5cd0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --pos: #0ca30c; --neg: #e66767;
+    --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --pos: #0ca30c; --neg: #e66767;
+  --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+h1 { font-size: 22px; margin: 4px 0 2px; }
+h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+h3 { font-size: 15px; margin: 28px 0 10px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: var(--muted); font-weight: normal; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+a { color: var(--series-a); }
+.card, .race { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 12px; }
+.hero .card { margin: 0; }
+.hero-label { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.hero-value { font-size: 30px; font-weight: 700; margin-top: 2px; }
+.added { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.swatch.a { background: var(--series-a); } .swatch.b { background: var(--series-b); } .swatch.s { background: var(--series-s); } .swatch.r { background: var(--series-r); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tile { background: var(--page); border-radius: 8px; padding: 8px; text-align: center; }
+.tile-label { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+.tile-value { font-size: 18px; font-weight: 700; }
+.tile-sub { font-size: 11px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 12px 0 0; font-size: 14px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.chart-wrap { position: relative; }
+svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.tip b { display: block; margin-bottom: 2px; }
+.tip div { display: flex; align-items: center; gap: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.race-head { display: flex; justify-content: space-between; gap: 8px; }
+.race-sub { font-size: 13px; margin-bottom: 8px; }
+.pick { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; margin-top: 6px; }
+.pick-name { font-weight: 600; }
+.pick-fin { color: var(--ink-2); font-size: 14px; }
+.pick-net { min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pick-label { font-size: 11px; color: var(--muted); margin-left: 18px; }
+.race-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--grid); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .hero-value { font-size: 24px; }
+}
+
+.back { display: inline-block; margin: 4px 0 10px; font-size: 14px; text-decoration: none; }
+.prose h2 { display: block; font-size: 17px; margin: 22px 0 8px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3, .prose h4 { font-size: 15px; margin: 18px 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.prose p, .prose li { margin: 0 0 10px; }
+.prose ul, .prose ol { padding-left: 20px; margin: 0 0 10px; }
+.prose a { overflow-wrap: anywhere; }
+.prose code { font-size: 13px; background: var(--page); padding: 1px 4px; border-radius: 4px; }
+.table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.prose table { font-size: 13px; }
+.prose td, .prose th { text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← All races</a>
+  <h1>Parx Racing Race 7, Mon Dec 14, 2026</h1>
+  <div class="muted" style="margin-bottom:12px">Updated Dec 14, 2026 9:13 AM</div>
+  <article class="race"><div class="race-head"><strong>Parx Racing R7</strong><span class="muted">Mon Dec 14</span></div><div class="race-sub muted">Dirt 1m 70y (3YO+ F&amp;M OC 50k/C)</div><div class="pick"><span class="swatch a"></span><span class="pick-name">Lovely Charm <span class="muted">(3-1)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">Top pick</div><div class="pick"><span class="swatch s"></span><span class="pick-name">Tiz Purple <span class="muted">(4-1)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">2nd pick</div><div class="race-foot muted">Awaiting result</div></article>
+  
+  <h3>Pre-race handicap</h3>
+  <article class="card prose"><p>PP URL: <a href="https://www.drf.com/pp-details/12-14-2026/PRX/7/D/USA">https://www.drf.com/pp-details/12-14-2026/PRX/7/D/USA</a></p>
+<p>Parx Race 7, 1 mile 70 yards on the dirt, 3YO+ fillies and mares, OC 50k/C, purse $52K, Beyer par not shown. Seven runners, no scratches. Post 2:47 PM ET.</p>
+<p><strong>Probable scratches:</strong> none. Savor It last ran Nov 28 and everyone else has been off at least three weeks.</p>
+<h2>Earnings per start</h2>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>ML</th><th>2026</th><th>2025</th></tr></thead><tbody><tr><td>Beautifulcrazygirl</td><td>6-1</td><td>$3,050 (5)</td><td>$9,856 (8)</td></tr><tr><td>Lovely Charm</td><td>3-1</td><td>$6,107 (7)</td><td>$12,976 (10)</td></tr><tr><td>Dancing On My Own</td><td>7-2</td><td>$6,751 (10)</td><td>$13,306 (8)</td></tr><tr><td>Tiz Purple</td><td>4-1</td><td>$8,459 (12)</td><td>$9,976 (4)</td></tr><tr><td>Bella Queen</td><td>6-1</td><td>$8,522 (5)</td><td>$7,919 (12)</td></tr><tr><td>Savor It</td><td>6-1</td><td>$9,207 (9)</td><td>$8,279 (7)</td></tr><tr><td>Eclair Blanc</td><td>5-1</td><td>$3,033 (9)</td><td>$9,052 (12)</td></tr></tbody></table></div>
+<p>Savor It&#x27;s number is padded by state-bred restricted wins and stakes checks. Nobody separates here, so it only breaks ties.</p>
+<h2>The contenders</h2>
+<p><strong>Lovely Charm (3-1)</strong> is the class and the connections. Her best figures are the best in the field: 86 when she drew off by 10 in a Clm 25k-20k at this trip May 20, 86, 85 and 85 last year, and Dst 11-3-2-4. The recent lines are softer (66 3rd in this OC 50k/C in April, 72 in an OC 100k, 68 3rd from post 11 of 14 on a 3-to-5-wide trip Sep 18), but the Sep 18 line has an excuse. She was claimed that day by Michael Pino, who wins at 29% at the meet, 30% first off the claim and 23% off 61 to 180 days. Mychel Sanchez is at 28% and the Sanchez/Pino combo is 39% at Parx (ROI $1.89). Steady four-furlong works every week or so since Oct 23. A stalker with Late 93 who will get a target with three speed horses in front of her. The risk is the three-month layoff and that she has not run an 80 since May. About 30% to win.</p>
+<p><strong>Tiz Purple (4-1)</strong> is the improving 4-year-old. She set the pace and drew clear by 3 in an Alw N1X at this exact distance Nov 19 with a 79, a career best, after a wide 42 in a 6 1/2f allowance (thrown out, she was wide and retreated). Before that 69 won, 72 and 66 runner-up efforts in sprints. Antonio Hernandez 17%, Ron Abrams 20%, the pair 2-for-8 here. The questions are real: first time out of the N1X condition, a 125-pound impost, and she gets nothing loose on the front with Dancing On My Own (Early 113) and Bella Queen (Early 107) also wanting the lead. Her trainer is only 11% with last-out winners. About 20%.</p>
+<p><strong>Dancing On My Own (7-2)</strong> is the speed of the speed. She wired a Clm 25k at a flat mile Oct 31 with an 81, then ran 69 chasing home Pure Lure by 8 1/2 in this same class Nov 16 after vying with the winner. She was 5th beaten 14 in this class Oct 20 after forcing the pace. A 6-year-old who runs her figure when she controls it and folds when she gets pressed, and she will get pressed today. Felissa Dunn is 23% but rider Manuel Sanchez is 13%. About 18%, an underlay at 7-2.</p>
+<p><strong>Eclair Blanc (5-1)</strong> stretches out from a 74 3rd in this class sprinting Nov 18, where she was well placed and closed. Trainer Michael Moore wins 35% second off a 45-to-180-day layoff and 27% sprint to route, and Eduardo Ruiz is 17%. She is 1-for-2 at the distance and her figures (74, 71, 62) are a cut below the top three. About 12%.</p>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>Odds</th><th>Win %</th><th>Fair odds</th><th>Value ratio</th><th>Call</th></tr></thead><tbody><tr><td>Lovely Charm</td><td>3-1</td><td>30%</td><td>2.3-1</td><td>1.20</td><td>Fair</td></tr><tr><td>Tiz Purple</td><td>4-1</td><td>20%</td><td>4-1</td><td>1.00</td><td>Fair</td></tr><tr><td>Dancing On My Own</td><td>7-2</td><td>18%</td><td>4.6-1</td><td>0.81</td><td>Underlay</td></tr><tr><td>Eclair Blanc</td><td>5-1</td><td>12%</td><td>7.3-1</td><td>0.72</td><td>Underlay</td></tr></tbody></table></div>
+<h2>The rest</h2>
+<p>Beautifulcrazygirl (6-1) has run 56, 74, 33, 55 and 63 this year and has not won since March 2025. Bella Queen (6-1) has an 89 in her past but is off since July for a barn that is 3% off 61 to 180 days, and the jockey/trainer combo is 0-for-7. Savor It (6-1) is a 3-year-old whose best figure is 65 and her barn is 7%. No flyer worth naming.</p>
+<h2>Bottom line</h2>
+<p>Neither pick is an overlay on the morning line. Lovely Charm is the top pick on the best figures in the race and a 39% rider/trainer team, and she becomes a bet at 7-2 or better (the ratio reaches 1.25 at about 3.2-1). Tiz Purple is the second choice and needs 11-2 or better (5.25-1). Dancing On My Own is the speed to beat early but an underlay at 7-2. If Lovely Charm takes money down toward 2-1 and Tiz Purple drifts past 11-2, the second choice is the play. The one thing that beats Lovely Charm is rust: she has been away since September and needs to run back to the 80s off a claim.</p></article>
+  <a class="back" href="../">← All races</a>
+</main>
+</body>
+</html>
