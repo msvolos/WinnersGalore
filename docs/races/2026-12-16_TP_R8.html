@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turfway Park Race 8, Wed Dec 16, 2026</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f4e3d">
+<meta name="apple-mobile-web-app-title" content="Winners">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+(function () {
+  const build = "20261216090709";
+  function check() {
+    fetch("../version.txt?t=" + Date.now(), {cache: "no-store"})
+      .then(r => r.ok ? r.text() : build)
+      .then(v => {
+        v = v.trim();
+        const u = new URL(location.href);
+        // Skip if we already asked for this build and still got an old copy.
+        if (v && v !== build && u.searchParams.get("v") !== v) { u.searchParams.set("v", v); location.replace(u); }
+      })
+      .catch(() => {});
+  }
+  check();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  addEventListener("pageshow", e => { if (e.persisted) check(); });
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --pos: #006300; --neg: #c0302f;
+  --series-a: #2a78d6; --series-b: #eb6834; --series-s: #1baf7a; --series-r: #8a5cd0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --pos: #0ca30c; --neg: #e66767;
+    --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --pos: #0ca30c; --neg: #e66767;
+  --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+h1 { font-size: 22px; margin: 4px 0 2px; }
+h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+h3 { font-size: 15px; margin: 28px 0 10px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: var(--muted); font-weight: normal; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+a { color: var(--series-a); }
+.card, .race { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 12px; }
+.hero .card { margin: 0; }
+.hero-label { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.hero-value { font-size: 30px; font-weight: 700; margin-top: 2px; }
+.added { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.swatch.a { background: var(--series-a); } .swatch.b { background: var(--series-b); } .swatch.s { background: var(--series-s); } .swatch.r { background: var(--series-r); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tile { background: var(--page); border-radius: 8px; padding: 8px; text-align: center; }
+.tile-label { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+.tile-value { font-size: 18px; font-weight: 700; }
+.tile-sub { font-size: 11px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 12px 0 0; font-size: 14px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.chart-wrap { position: relative; }
+svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.tip b { display: block; margin-bottom: 2px; }
+.tip div { display: flex; align-items: center; gap: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.race-head { display: flex; justify-content: space-between; gap: 8px; }
+.race-sub { font-size: 13px; margin-bottom: 8px; }
+.pick { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; margin-top: 6px; }
+.pick-name { font-weight: 600; }
+.pick-fin { color: var(--ink-2); font-size: 14px; }
+.pick-net { min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pick-label { font-size: 11px; color: var(--muted); margin-left: 18px; }
+.race-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--grid); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .hero-value { font-size: 24px; }
+}
+
+.back { display: inline-block; margin: 4px 0 10px; font-size: 14px; text-decoration: none; }
+.prose h2 { display: block; font-size: 17px; margin: 22px 0 8px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3, .prose h4 { font-size: 15px; margin: 18px 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.prose p, .prose li { margin: 0 0 10px; }
+.prose ul, .prose ol { padding-left: 20px; margin: 0 0 10px; }
+.prose a { overflow-wrap: anywhere; }
+.prose code { font-size: 13px; background: var(--page); padding: 1px 4px; border-radius: 4px; }
+.table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.prose table { font-size: 13px; }
+.prose td, .prose th { text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← All races</a>
+  <h1>Turfway Park Race 8, Wed Dec 16, 2026</h1>
+  <div class="muted" style="margin-bottom:12px">Updated Dec 16, 2026 9:07 AM</div>
+  <article class="race"><div class="race-head"><strong>Turfway Park R8</strong><span class="muted">Wed Dec 16</span></div><div class="race-sub muted">Synthetic 6f (3YO+ F&amp;M Alw N1X)</div><div class="pick"><span class="swatch a"></span><span class="pick-name">Windy Houston <span class="muted">(7-2)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">Top pick</div><div class="pick"><span class="swatch s"></span><span class="pick-name">Army&#x27;s Marauder <span class="muted">(3-1)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">2nd pick</div><div class="race-foot muted">Awaiting result</div></article>
+  
+  <h3>Pre-race handicap</h3>
+  <article class="card prose"><p>PP URL: <a href="https://www.drf.com/pp-details/12-16-2026/TP/8/D/USA">https://www.drf.com/pp-details/12-16-2026/TP/8/D/USA</a></p>
+<p>Turfway Race 8, 6 furlongs on the synthetic, fillies and mares 3YO and up, Alw N1X, purse $101K, Beyer par 77. Twelve in the body of the race plus two also-eligibles (13 and 14). Post 9:25 PM ET.</p>
+<p><strong>Probable scratches:</strong> none listed and nobody is running back on a few days&#x27; rest. Shared Vision (13) and Back Ring Buzz (14) are also-eligibles and need a scratch to get in, so I left both out of the contenders. Walter Rodriguez is named on both Back Ring Buzz and Army&#x27;s Marauder, so one of them would need another rider if both ran.</p>
+<h2>Earnings per start</h2>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>ML</th><th>2026</th><th>2025</th></tr></thead><tbody><tr><td>Cotillard</td><td>30-1</td><td>$5,040 (11)</td><td>$2,019 (10)</td></tr><tr><td>Elle&#x27;s Dancer</td><td>15-1</td><td>$3,031 (10)</td><td>$7,314 (11)</td></tr><tr><td>Balright</td><td>20-1</td><td>$16,349 (4)</td><td>none</td></tr><tr><td>Belle of the Barn</td><td>20-1</td><td>$5,885 (8)</td><td>none</td></tr><tr><td>Ratu Jawa</td><td>5-1</td><td>$10,188 (8)</td><td>$1,913 (4)</td></tr><tr><td>Cactus Cairo</td><td>20-1</td><td>$16,967 (4)</td><td>none</td></tr><tr><td>Mackinac</td><td>6-1</td><td>$20,905 (3)</td><td>$44,250 (4)</td></tr><tr><td>Lady Sybil</td><td>15-1</td><td>$15,032 (6)</td><td>none</td></tr><tr><td>Army&#x27;s Marauder</td><td>3-1</td><td>$24,986 (5)</td><td>$13,000 (1)</td></tr><tr><td>Best Girl Magic</td><td>20-1</td><td>$1,369 (3)</td><td>$21,393 (3)</td></tr><tr><td>Windy Houston</td><td>7-2</td><td>$23,311 (5)</td><td>$13,348 (2)</td></tr><tr><td>Shirley Ann</td><td>4-1</td><td>$8,708 (6)</td><td>none (2024: $10,902 from 4)</td></tr><tr><td>Shared Vision (AE)</td><td>5-1</td><td>$13,313 (7)</td><td>$13,101 (2)</td></tr><tr><td>Back Ring Buzz (AE)</td><td>8-1</td><td>$8,622 (5)</td><td>$10,780 (6)</td></tr></tbody></table></div>
+<p>Army&#x27;s Marauder, Windy Houston and Mackinac lead the screen.</p>
+<h2>The contenders</h2>
+<p><strong>Windy Houston (7-2)</strong> has the fewest questions. She is 2-1-1-0 on this track&#x27;s synthetic, with a 72 breaking her maiden in February (the comment was &quot;much the best&quot;) and another 72 when second in this class in March. Her last two are 60 and 77, and the 77 is a career best that matches par, third after leading to the sixteenth pole on good turf Nov 25. I am throwing out the 25 on Sep 5, her first start in six months. She is the speed of the race (Early 123, next best is 107). Kelsey Danner is 31% at the meet and 18% on synthetic, Adam Beschizza is 16% at the meet, and together they are 19% here from 86 starts ($1.58 ROI). About 24% to win.</p>
+<p><strong>Army&#x27;s Marauder (3-1)</strong> has the best figure in the race by a wide margin. She ran a 91 finishing third in the Grade 2 Raven Run at Keeneland Oct 17, after a 78 breaking her maiden. She then regressed to a 67 as the 2.14-1 favorite in this class on a sloppy track Nov 27, when she leaned in at the start and raced inside. The bigger doubts are the surface (all six starts are on dirt, none on synthetic) and the combo. Rodriguez is 22% and Christopher Davis 33% at the meet, but they are 0 for 9 together. Nine starts is a small sample, but it is under the 10% line, so she stays out of the top spot. About 22%.</p>
+<p><strong>Ratu Jawa (5-1)</strong> won her only synthetic start (74 at Gulfstream in April) and, after a 60 in her next start, has been steady on turf: 77, 73, 81, 70, 77, 75. She had trouble early last time and was still gaining. Gerardo Corrales takes over and is the hottest regular rider here at 27%. Michael Tomlinson is 11% this year, 5% on synthetic and 0 for 3 at the meet. She comes from far back (Early 52). About 16%.</p>
+<p><strong>Mackinac (6-1)</strong> ran an 82 second at Kentucky Downs in August and a 77 second last time, just missing with a late surge after being jostled. Rusty Arnold is 2 for 8 at the meet. She has never run on synthetic, Arnold is 12% on the turf-to-synthetic move, and Victor Carrasco is 10% at the meet and 8% for the year (12% with Arnold from 26). About 13%.</p>
+<p><strong>Shirley Ann (4-1)</strong> has four turf sprints from 81 to 84 this year, then a 70 last time after chasing Windy Houston&#x27;s pace. Her dirt sprints top out at 69 and she has never tried synthetic. Her rider, A. Jimenez, is 6% at the meet (2 for 34) and Clarke Vesty is 0 for 6 this year. She also has to go with Windy Houston early. About 11%, a big underlay.</p>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>Odds</th><th>Win %</th><th>Fair odds</th><th>Value ratio</th><th>Call</th></tr></thead><tbody><tr><td>Windy Houston</td><td>7-2</td><td>24%</td><td>3.2-1</td><td>1.08</td><td>Fair</td></tr><tr><td>Ratu Jawa</td><td>5-1</td><td>16%</td><td>5.3-1</td><td>0.96</td><td>Underlay</td></tr><tr><td>Mackinac</td><td>6-1</td><td>13%</td><td>6.7-1</td><td>0.91</td><td>Underlay</td></tr><tr><td>Army&#x27;s Marauder</td><td>3-1</td><td>22%</td><td>3.5-1</td><td>0.88</td><td>Underlay</td></tr><tr><td>Shirley Ann</td><td>4-1</td><td>11%</td><td>8.1-1</td><td>0.55</td><td>Underlay</td></tr></tbody></table></div>
+<p>Ratu Jawa, Mackinac and Army&#x27;s Marauder sit within a tenth of each other on value (0.96, 0.91 and 0.88), so the higher win chance settles the second spot for Army&#x27;s Marauder.</p>
+<h2>The rest</h2>
+<p>Elle&#x27;s Dancer (15-1) has a 78 winning here at this distance last December, but her only win since then was a 54, and Correa is 5% at the meet. Lady Sybil, Balright, Belle of the Barn and Best Girl Magic have not run better than 71. Cotillard is 1 for 27. If Shared Vision draws in, her 77 fits, but Martinez is 1 for 50 at the meet. Back Ring Buzz would be a real player (75 on this synthetic, Maker and Rodriguez 22% here), though she has been off since being pulled up and vanned off in June.</p>
+<p><strong>Flyer: Cactus Cairo (20-1).</strong> She won her debut here at this exact distance with a 76, one point below par, and was second in her only other synthetic start. Both poor lines are on turf. Ryan Walsh is 25% going turf to synthetic from a small sample (8). The rider is 6% at the meet and 0 for 8 with the barn, which keeps her a flyer.</p>
+<h2>Bottom line</h2>
+<p>Neither pick is an overlay on the morning line. Windy Houston is the top pick and becomes a bet at 9-2 or better. Army&#x27;s Marauder is the second choice and needs 5-1 or better. If Windy Houston is under 9-2 and Army&#x27;s Marauder is 5-1 or up, the second choice is the play. The one thing that beats Windy Houston is the finish: she has been caught late in three of her last four races when she had the lead or was pressing it, and Shirley Ann (Early 107) and Army&#x27;s Marauder (Early 105) can both make her work for it.</p></article>
+  <a class="back" href="../">← All races</a>
+</main>
+</body>
+</html>
