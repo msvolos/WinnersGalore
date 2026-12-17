@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belmont Park Race 2, Thu Dec 17, 2026</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f4e3d">
+<meta name="apple-mobile-web-app-title" content="Winners">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+(function () {
+  const build = "20261217090737";
+  function check() {
+    fetch("../version.txt?t=" + Date.now(), {cache: "no-store"})
+      .then(r => r.ok ? r.text() : build)
+      .then(v => {
+        v = v.trim();
+        const u = new URL(location.href);
+        // Skip if we already asked for this build and still got an old copy.
+        if (v && v !== build && u.searchParams.get("v") !== v) { u.searchParams.set("v", v); location.replace(u); }
+      })
+      .catch(() => {});
+  }
+  check();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  addEventListener("pageshow", e => { if (e.persisted) check(); });
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --pos: #006300; --neg: #c0302f;
+  --series-a: #2a78d6; --series-b: #eb6834; --series-s: #1baf7a; --series-r: #8a5cd0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --pos: #0ca30c; --neg: #e66767;
+    --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --pos: #0ca30c; --neg: #e66767;
+  --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+h1 { font-size: 22px; margin: 4px 0 2px; }
+h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+h3 { font-size: 15px; margin: 28px 0 10px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: var(--muted); font-weight: normal; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+a { color: var(--series-a); }
+.card, .race { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 12px; }
+.hero .card { margin: 0; }
+.hero-label { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.hero-value { font-size: 30px; font-weight: 700; margin-top: 2px; }
+.added { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.swatch.a { background: var(--series-a); } .swatch.b { background: var(--series-b); } .swatch.s { background: var(--series-s); } .swatch.r { background: var(--series-r); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tile { background: var(--page); border-radius: 8px; padding: 8px; text-align: center; }
+.tile-label { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+.tile-value { font-size: 18px; font-weight: 700; }
+.tile-sub { font-size: 11px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 12px 0 0; font-size: 14px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.chart-wrap { position: relative; }
+svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.tip b { display: block; margin-bottom: 2px; }
+.tip div { display: flex; align-items: center; gap: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.race-head { display: flex; justify-content: space-between; gap: 8px; }
+.race-sub { font-size: 13px; margin-bottom: 8px; }
+.pick { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; margin-top: 6px; }
+.pick-name { font-weight: 600; }
+.pick-fin { color: var(--ink-2); font-size: 14px; }
+.pick-net { min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pick-label { font-size: 11px; color: var(--muted); margin-left: 18px; }
+.race-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--grid); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .hero-value { font-size: 24px; }
+}
+
+.back { display: inline-block; margin: 4px 0 10px; font-size: 14px; text-decoration: none; }
+.prose h2 { display: block; font-size: 17px; margin: 22px 0 8px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3, .prose h4 { font-size: 15px; margin: 18px 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.prose p, .prose li { margin: 0 0 10px; }
+.prose ul, .prose ol { padding-left: 20px; margin: 0 0 10px; }
+.prose a { overflow-wrap: anywhere; }
+.prose code { font-size: 13px; background: var(--page); padding: 1px 4px; border-radius: 4px; }
+.table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.prose table { font-size: 13px; }
+.prose td, .prose th { text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← All races</a>
+  <h1>Belmont Park Race 2, Thu Dec 17, 2026</h1>
+  <div class="muted" style="margin-bottom:12px">Updated Dec 17, 2026 9:07 AM</div>
+  <article class="race"><div class="race-head"><strong>Belmont Park R2</strong><span class="muted">Thu Dec 17</span></div><div class="race-sub muted">Synthetic 6f (3YO+ F&amp;M OC 110k/C)</div><div class="pick"><span class="swatch a"></span><span class="pick-name">Les Reys <span class="muted">(10-1)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">Top pick</div><div class="pick"><span class="swatch s"></span><span class="pick-name">Quiet Street <span class="muted">(9-2)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">2nd pick</div><div class="race-foot muted">Awaiting result</div></article>
+  
+  <h3>Pre-race handicap</h3>
+  <article class="card prose"><p>PP URL: <a href="https://www.drf.com/pp-details/12-17-2026/BEL/2/D/USA">https://www.drf.com/pp-details/12-17-2026/BEL/2/D/USA</a></p>
+<p>Belmont Park Race 2, 6 furlongs on the synthetic, fillies and mares 3YO and up, optional claiming $110K, purse $91K, Beyer par not listed. Seven runners. Post 1:09 PM ET.</p>
+<p><strong>Probable scratches:</strong> none. Nobody is cross-entered or running back on short rest. Twirling Beauty (off since April 4) and Shifty (off since June 27) both return from layoffs, which is a form question, not a scratch flag.</p>
+<h2>Earnings per start</h2>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>ML</th><th>2026</th><th>2025</th></tr></thead><tbody><tr><td>Twirling Beauty</td><td>3-1</td><td>$28,167 (3)</td><td>$15,076 (7)</td></tr><tr><td>Quiet Street</td><td>9-2</td><td>$17,427 (7)</td><td>$220,367 (3)</td></tr><tr><td>Gift of Gab</td><td>6-1</td><td>$17,900 (9)</td><td>$7,329 (9)</td></tr><tr><td>Do Gooder</td><td>10-1</td><td>$8,647 (7)</td><td>$26,578 (8)</td></tr><tr><td>Les Reys</td><td>10-1</td><td>$9,279 (7)</td><td>$18,556 (4)</td></tr><tr><td>Somnium</td><td>5-1</td><td>$16,024 (8)</td><td>$9,686 (7)</td></tr><tr><td>Shifty</td><td>9-5</td><td>$41,802 (4)</td><td>$32,001 (6)</td></tr></tbody></table></div>
+<p>Shifty leads both years. Quiet Street&#x27;s 2025 number is inflated by one big juvenile turf stakes score, so it does not tell us much about today.</p>
+<h2>The contenders</h2>
+<p><strong>Shifty (9-5): the horse to beat.</strong> Her last three were a 97 winning the G3 Royal North on the Woodbine turf, a 91 winning an OC 80k on the Woodbine synthetic by more than three lengths unopposed, and an 83 wiring an OC 50k. She is 10-3-3-3 on synthetic and is the second speed in here (Early 109). Franco is 21% at the meet and Casse is 17% with 61-to-180-day layoffs, and the bullet works (5f in :59 2 on Nov 28, a bullet 4f Nov 18) say she is ready off a nearly six-month break. Two knocks: Franco and Casse are 0 for 12 together over 2025-26, and she will have Twirling Beauty (Early 124) inside her for the lead. About 33% to win. At 9-5 she is under the 2-1 floor and an underlay (0.92), so no bet.</p>
+<p><strong>Les Reys (10-1): the value.</strong> She has run in this exact class: a 94 second, beaten a half length, in an OC 110k/C at Belmont at Aqueduct on June 25. She is 4-1-0-1 on synthetic with a win in the 2025 G3 Ontario Fashion and a 94 third in the G2 Presque Isle Masters in September. I am throwing out her last two. The 78 in the Ontario Fashion was a seven-wide trip, and the Autumn Days on Nov 21 was a turf sprint where she was bumped at the start and never got involved (still a 91 figure). Clement is 20% at the meet and Marin 14% (19% on the year), and together they are 26% with a $2.30 ROI (18% and $2.73 at Belmont). She sits mid-pack (Early 81), which suits a race with two speed horses. About 15% to win, fair odds 5.7-1, and 10-1 gives a value ratio of 1.65. Overlay.</p>
+<p><strong>Quiet Street (9-2).</strong> The 3-year-old Godolphin filly won the Lady Erie on the Presque Isle synthetic in July with a 94 and ran an 85 last time in the G3 Bessarabian on the Woodbine synthetic, going nine wide into the lane. She is 2-1 on synthetic and has run in graded stakes all year, so the class is there. She is a deep closer (Late 106), and Fresu is only 1 for 14 at the meet (7%), with Mott/Fresu 0 for 3 together. The rider keeps her out of the top spot. About 16% to win, fair 5.25-1, and 9-2 gives 0.88. Underlay at the morning line.</p>
+<p><strong>Twirling Beauty (3-1).</strong> She is the speed (Early 124) and ran an 89 winning an OC 75k at this distance in February, then an 81 second in the Primonetta in April. She has not raced since April 4, Duggan is 6% with layoffs of more than 180 days ($0.36 ROI) and 0 for 13 on synthetic, and Shifty will be on her from the start. Zayas is 20% at the meet. About 16%, fair 5.25-1, and 3-1 gives 0.64. Underlay.</p>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>Odds</th><th>Win %</th><th>Fair odds</th><th>Value ratio</th><th>Call</th></tr></thead><tbody><tr><td>Shifty</td><td>9-5</td><td>33%</td><td>2-1</td><td>0.92</td><td>Under 2-1</td></tr><tr><td>Les Reys</td><td>10-1</td><td>15%</td><td>5.7-1</td><td>1.65</td><td>Overlay</td></tr><tr><td>Quiet Street</td><td>9-2</td><td>16%</td><td>5.25-1</td><td>0.88</td><td>Underlay</td></tr><tr><td>Twirling Beauty</td><td>3-1</td><td>16%</td><td>5.25-1</td><td>0.64</td><td>Underlay</td></tr></tbody></table></div>
+<h2>Rest of the field</h2>
+<p>Somnium (5-1) has turf figures as good as anyone here (101 and 94), but she has never run on synthetic, her barn is 0 for 6 on it, and Cheminaud is 7% at the meet. She is about 10% and an underlay at 5-1 (0.60). Gift of Gab (6-1) is a 7-year-old turf sprinter whose only synthetic try was an 82 second here in October, and Ruiz is 0 for 21 at the meet. Do Gooder (10-1) has never run on synthetic and has one figure over 82 this year. No flyer.</p>
+<h2>Bottom line</h2>
+<p>Les Reys is the top pick and an overlay at 10-1. She is a bet at 7-1 or better. Quiet Street is the second choice and is not an overlay on the morning line; she becomes a bet at 7-1 or better. If Les Reys takes money below 7-1 and Quiet Street drifts to 7-1 or up, play the second choice. Shifty is the one to beat and will be under the 2-1 floor. The thing that beats Les Reys is her form: her last two races were both double-digit-length losses, and if the excuses are not real she is just a mare who peaked in the summer.</p></article>
+  <a class="back" href="../">← All races</a>
+</main>
+</body>
+</html>
