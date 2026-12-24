@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta Downs Race 8, Tue Dec 22, 2026</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f4e3d">
+<meta name="apple-mobile-web-app-title" content="Winners">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+(function () {
+  const build = "20261224151032";
+  function check() {
+    fetch("../version.txt?t=" + Date.now(), {cache: "no-store"})
+      .then(r => r.ok ? r.text() : build)
+      .then(v => {
+        v = v.trim();
+        const u = new URL(location.href);
+        // Skip if we already asked for this build and still got an old copy.
+        if (v && v !== build && u.searchParams.get("v") !== v) { u.searchParams.set("v", v); location.replace(u); }
+      })
+      .catch(() => {});
+  }
+  check();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  addEventListener("pageshow", e => { if (e.persisted) check(); });
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --pos: #006300; --neg: #c0302f;
+  --series-a: #2a78d6; --series-b: #eb6834; --series-s: #1baf7a; --series-r: #8a5cd0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --pos: #0ca30c; --neg: #e66767;
+    --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --pos: #0ca30c; --neg: #e66767;
+  --series-a: #3987e5; --series-b: #d95926; --series-s: #199e70; --series-r: #9d74e0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+h1 { font-size: 22px; margin: 4px 0 2px; }
+h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+h3 { font-size: 15px; margin: 28px 0 10px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.muted { color: var(--muted); font-weight: normal; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+a { color: var(--series-a); }
+.card, .race { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 12px; }
+.hero .card { margin: 0; }
+.hero-label { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+.hero-value { font-size: 30px; font-weight: 700; margin-top: 2px; }
+.added { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.swatch.a { background: var(--series-a); } .swatch.b { background: var(--series-b); } .swatch.s { background: var(--series-s); } .swatch.r { background: var(--series-r); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tile { background: var(--page); border-radius: 8px; padding: 8px; text-align: center; }
+.tile-label { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+.tile-value { font-size: 18px; font-weight: 700; }
+.tile-sub { font-size: 11px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 12px 0 0; font-size: 14px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.chart-wrap { position: relative; }
+svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.tip b { display: block; margin-bottom: 2px; }
+.tip div { display: flex; align-items: center; gap: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+.note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.race-head { display: flex; justify-content: space-between; gap: 8px; }
+.race-sub { font-size: 13px; margin-bottom: 8px; }
+.pick { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; margin-top: 6px; }
+.pick-name { font-weight: 600; }
+.pick-fin { color: var(--ink-2); font-size: 14px; }
+.pick-net { min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pick-label { font-size: 11px; color: var(--muted); margin-left: 18px; }
+.race-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--grid); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 480px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .hero-value { font-size: 24px; }
+}
+
+.back { display: inline-block; margin: 4px 0 10px; font-size: 14px; text-decoration: none; }
+.prose h2 { display: block; font-size: 17px; margin: 22px 0 8px; }
+.prose h2:first-child { margin-top: 0; }
+.prose h3, .prose h4 { font-size: 15px; margin: 18px 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.prose p, .prose li { margin: 0 0 10px; }
+.prose ul, .prose ol { padding-left: 20px; margin: 0 0 10px; }
+.prose a { overflow-wrap: anywhere; }
+.prose code { font-size: 13px; background: var(--page); padding: 1px 4px; border-radius: 4px; }
+.table-wrap { overflow-x: auto; margin: 0 0 12px; }
+.prose table { font-size: 13px; }
+.prose td, .prose th { text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← All races</a>
+  <h1>Delta Downs Race 8, Tue Dec 22, 2026</h1>
+  <div class="muted" style="margin-bottom:12px">Updated Dec 24, 2026 3:10 PM</div>
+  <article class="race"><div class="race-head"><strong>Delta Downs R8</strong><span class="muted">Tue Dec 22</span></div><div class="race-sub muted">Dirt 7 1/2f (3YO+ Boyd Reward Stakes 125k)</div><div class="pick"><span class="swatch a"></span><span class="pick-name">Sounds Like Power <span class="muted">(7-2)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">Top pick</div><div class="pick"><span class="swatch s"></span><span class="pick-name">Sarah&#x27;s Runner <span class="muted">(6-1)</span></span><span class="pick-fin">pending</span><span class="pick-net"></span></div><div class="pick-label">2nd pick</div><div class="race-foot muted">Awaiting result</div></article>
+  
+  <h3>Pre-race handicap</h3>
+  <article class="card prose"><p>PP URL: <a href="https://www.drf.com/pp-details/12-22-2026/DED/8/D/USA">https://www.drf.com/pp-details/12-22-2026/DED/8/D/USA</a></p>
+<p>Delta Downs Race 8, 7 1/2 furlongs on the dirt, the Boyd Reward Stakes for 3-year-olds and up, purse $125K, Beyer par not shown. Track listed wet fast. Seven runners after the scratch. Post 5:31 PM ET.</p>
+<p><em>Handicapped from the DRF Formulator PPs at about 4:30 PM ET on Dec 22, before post (Race 6 was 5 minutes to post). The computer then went to sleep, so this write-up and the ledger row were saved on Dec 24, before the result was looked up.</em></p>
+<p><strong>Scratches:</strong> #6 Chad&#x27;s Flashy Ways (scratched on the PP page). No other probable scratches flagged.</p>
+<h2>Earnings per start</h2>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>ML</th><th>2026</th><th>2025</th></tr></thead><tbody><tr><td>Lee Street</td><td>12-1</td><td>$12,868 (9)</td><td>$430 (3)</td></tr><tr><td>Cajun Coaster</td><td>9-2</td><td>$12,273 (9)</td><td>$3,085 (4)</td></tr><tr><td>Kenmore West</td><td>9-5</td><td>$9,543 (8)</td><td>$18,167 (6)</td></tr><tr><td>Sarah&#x27;s Runner</td><td>6-1</td><td>$7,900 (9)</td><td>$3,869 (10)</td></tr><tr><td>Sounds Like Power</td><td>7-2</td><td>$7,464 (13)</td><td>$7,024 (9)</td></tr><tr><td>Mogumbeaux</td><td>10-1</td><td>$5,655 (11)</td><td>$25,800 (1)</td></tr><tr><td>Jeffrow</td><td>15-1</td><td>$1,082 (6)</td><td>$8,400 (8)</td></tr></tbody></table></div>
+<p>Lee Street&#x27;s and Cajun Coaster&#x27;s numbers are padded by Evangeline allowance and stakes checks; Kenmore West&#x27;s 2025 number is the best real one in the field.</p>
+<h2>The contenders</h2>
+<p><strong>Kenmore West (9-5)</strong> is the horse to beat. Best lifetime figure 88, and this year 80 winning an OC 30k on a sloppy mile, 84 winning an OC 40k on turf, and 78 running 2nd in a Delta allowance at 7f Oct 23. Last out was a 65 on turf at Fair Grounds (4th, improved late), easy to throw out as a surface try. He is 3-1-0 from 5 at the distance and 2-2-0 from 5 on wet tracks. C. J. Hernandez 23% at the meet, Calhoun 22%, J/T 25% here. About 28% to win, fair 2.6-1, and 9-5 is under the 2-1 floor. No bet.</p>
+<p><strong>Sounds Like Power (7-2)</strong> has the best recent figures in the field: 82 winning a Delta $30K claimer at 6 1/2f Nov 13 (beat Cajun Coaster by a neck), 82 in the Gold Cup stakes, 85 3rd in the Louisiana Cup Sprint, and 86 twice in Evangeline optional claimers this summer. Lifetime best 89. H. Hernandez 22% at the meet, Larrosa 15%, J/T 24% here and 32% overall. Wet track record 3-2-1 from 8. The worry is the distance: he is a sprinter, 0-for-1 at 7 1/2f (6th, 75, in an Alw 53k Oct 30). About 24%, fair 3.2-1, and 7-2 gives 1.08.</p>
+<p><strong>Sarah&#x27;s Runner (6-1)</strong> is the speed. Wired a Delta Alw 51000C at 7f Nov 7 with a career-best 78, after two easy claiming wins at Evangeline. 3-0-1 from 5 on wet tracks, 1-0-3 from 6 at Delta. Fusilier 21%, Arey 15%, J/T 1-for-3. TimeformUS Early 93, so he and Cajun Coaster should be the pace. The step up to stakes company is the question. About 14%, fair 6.1-1, and 6-1 gives 0.98.</p>
+<p><strong>Cajun Coaster (9-2)</strong> ran 81 just missing to Sounds Like Power Nov 13, then faded to 5th as the 3-2 favorite on a sloppy track Dec 3. Never tried beyond 7f, and has the most early speed (Early 99), which puts him in a duel with Sarah&#x27;s Runner. Melancon 16%, Landry 28%, J/T 25% here. About 14%, fair 6.1-1, and 9-2 gives 0.77.</p>
+<div class="table-wrap"><table><thead><tr><th>Horse</th><th>Odds</th><th>Win %</th><th>Fair odds</th><th>Value ratio</th><th>Call</th></tr></thead><tbody><tr><td>Kenmore West</td><td>9-5</td><td>28%</td><td>2.6-1</td><td>0.78</td><td>Under 2-1</td></tr><tr><td>Sounds Like Power</td><td>7-2</td><td>24%</td><td>3.2-1</td><td>1.08</td><td>Fair</td></tr><tr><td>Sarah&#x27;s Runner</td><td>6-1</td><td>14%</td><td>6.1-1</td><td>0.98</td><td>Underlay</td></tr><tr><td>Cajun Coaster</td><td>9-2</td><td>14%</td><td>6.1-1</td><td>0.77</td><td>Underlay</td></tr></tbody></table></div>
+<h2>The rest</h2>
+<p>Jeffrow (15-1, about 7%) ran 2nd in this race last year (78) and ran 80 in a $12,500 claimer last out, but he is 7 and has done little this year; he is the flyer, 1.12 at 15-1. Lee Street (12-1, about 7%) ran 73 2nd at 44-1 last out, but the J/T combo is 7% here, so he cannot be a top pick. Mogumbeaux (10-1, about 6%) has Birzer at 9% and figures in the 60s and low 70s.</p>
+<h2>Pace</h2>
+<p>Cajun Coaster (Early 99) and Sarah&#x27;s Runner (Early 93) should go at it early. Sounds Like Power stalks; Kenmore West sits back. A contested pace helps the stalker, but that is a tiebreaker only.</p>
+<h2>Bottom line</h2>
+<p>Neither pick is an overlay at the morning line. Top pick Sounds Like Power on the best value ratio at 2-1 or longer (1.08); bet him only at 4-1 or better. Second choice Sarah&#x27;s Runner (0.98); bet him at 8-1 or better. Kenmore West is the most likely winner but under the 2-1 floor. Jeffrow is the flyer at 15-1. The main risk with Sounds Like Power is the stretch-out to 7 1/2f, where he was 6th in his only try.</p></article>
+  <a class="back" href="../">← All races</a>
+</main>
+</body>
+</html>
